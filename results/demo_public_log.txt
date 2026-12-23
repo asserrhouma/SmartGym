@@ -1,0 +1,9 @@
+Could not save font_manager cache [Errno 13] Permission denied: 'C:\\Users\\Rhouma\\.matplotlib\\fontlist-v3.11.0.json.matplotlib-lock'
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1798062831.878545   25044 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1798062831.959417   25044 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1798062832.016658   25044 landmark_projection_calculator.cc:186] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+W0000 00:00:1798062858.582098   25488 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1798062858.669926   24144 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+Vidéo de démonstration : livrables\Demonstration_Publique_CC_BY_SA.mp4 (127.9 s)

@@ -1,0 +1,124 @@
+Could not save font_manager cache [Errno 13] Permission denied: 'C:\\Users\\Rhouma\\.matplotlib\\fontlist-v3.11.0.json.matplotlib-lock'
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1798062343.868536    6236 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1798062343.950411    6236 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+{
+  "baseline": {
+    "videos": 1,
+    "exactitude": 1,
+    "mae_completes": 0,
+    "mae_courtes": 0,
+    "couverture_moyenne": 0.0,
+    "faux_comptages": 0,
+    "confusion": {
+      "Squat": {
+        "Squat": 0,
+        "Pompe": 0,
+        "Aucun": 0,
+        "Indecis": 0
+      },
+      "Pompe": {
+        "Squat": 0,
+        "Pompe": 0,
+        "Aucun": 0,
+        "Indecis": 0
+      },
+      "Aucun": {
+        "Squat": 0,
+        "Pompe": 0,
+        "Aucun": 1,
+        "Indecis": 0
+      },
+      "Indecis": {
+        "Squat": 0,
+        "Pompe": 0,
+        "Aucun": 0,
+        "Indecis": 0
+      }
+    },
+    "scores": {
+      "Squat": {
+        "support": 0,
+        "precision": 0,
+        "rappel": null,
+        "f1": null
+      },
+      "Pompe": {
+        "support": 0,
+        "precision": 0,
+        "rappel": null,
+        "f1": null
+      },
+      "Aucun": {
+        "support": 1,
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "amelioree": {
+    "videos": 1,
+    "exactitude": 1,
+    "mae_completes": 0,
+    "mae_courtes": 0,
+    "couverture_moyenne": 0.0,
+    "faux_comptages": 0,
+    "confusion": {
+      "Squat": {
+        "Squat": 0,
+        "Pompe": 0,
+        "Aucun": 0,
+        "Indecis": 0
+      },
+      "Pompe": {
+        "Squat": 0,
+        "Pompe": 0,
+        "Aucun": 0,
+        "Indecis": 0
+      },
+      "Aucun": {
+        "Squat": 0,
+        "Pompe": 0,
+        "Aucun": 1,
+        "Indecis": 0
+      },
+      "Indecis": {
+        "Squat": 0,
+        "Pompe": 0,
+        "Aucun": 0,
+        "Indecis": 0
+      }
+    },
+    "scores": {
+      "Squat": {
+        "support": 0,
+        "precision": 0,
+        "rappel": null,
+        "f1": null
+      },
+      "Pompe": {
+        "support": 0,
+        "precision": 0,
+        "rappel": null,
+        "f1": null
+      },
+      "Aucun": {
+        "support": 1,
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "configuration": {
+    "complexite_pose": 1,
+    "python": "3.12.2",
+    "plateforme": "Windows-11-10.0.26300-SP0",
+    "annotations": "results\\control\\annotations.csv",
+    "mediapipe": "0.10.21",
+    "opencv": "4.11.0"
+  }
+}
+Contrôle vidéo réussi : aucune détection exploitable ou répétition parasite.

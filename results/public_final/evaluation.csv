@@ -1,0 +1,7 @@
+video,personne,conditions,methode,attendu,reconnu,vraies_completes,vraies_courtes,completes,courtes,erreur_completes,erreur_courtes,faux_comptages,couverture,images,temps_pipeline_compare_s
+squat_public.mp4,P-public-01,profil oblique extérieur kettlebell,baseline,Squat,Squat,5,0,5,0,0,0,0,1.0,375,22.922
+squat_public.mp4,P-public-01,profil oblique extérieur kettlebell,amelioree,Squat,Squat,5,0,5,0,0,0,0,1.0,375,22.922
+pompe_public.mp4,P-public-01,"profil extérieur lent, mains sur kettlebells",baseline,Pompe,Pompe,6,0,4,0,2,0,0,0.970566037735849,1325,79.453
+pompe_public.mp4,P-public-01,"profil extérieur lent, mains sur kettlebells",amelioree,Pompe,Pompe,6,0,6,0,0,0,0,0.9916981132075472,1325,79.453
+planche_public.mp4,P-public-01,"planche statique, extrait de la même source",baseline,Aucun,Aucun,0,0,0,0,0,0,0,1.0,90,5.719
+planche_public.mp4,P-public-01,"planche statique, extrait de la même source",amelioree,Aucun,Aucun,0,0,0,0,0,0,0,1.0,90,5.719

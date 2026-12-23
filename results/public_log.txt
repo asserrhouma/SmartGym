@@ -1,0 +1,128 @@
+Could not save font_manager cache [Errno 13] Permission denied: 'C:\\Users\\Rhouma\\.matplotlib\\fontlist-v3.11.0.json.matplotlib-lock'
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1798062547.439208   21400 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1798062547.533150   17044 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1798062547.602796   15132 landmark_projection_calculator.cc:186] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+W0000 00:00:1798062570.217407    6232 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1798062570.283100    6320 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1798062649.536934   15108 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1798062649.611087    9728 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+{
+  "baseline": {
+    "videos": 3,
+    "exactitude": 1,
+    "mae_completes": 0.6666666666666666,
+    "mae_courtes": 0,
+    "couverture_moyenne": 0.990188679245283,
+    "faux_comptages": 0,
+    "confusion": {
+      "Squat": {
+        "Squat": 1,
+        "Pompe": 0,
+        "Aucun": 0,
+        "Indecis": 0
+      },
+      "Pompe": {
+        "Squat": 0,
+        "Pompe": 1,
+        "Aucun": 0,
+        "Indecis": 0
+      },
+      "Aucun": {
+        "Squat": 0,
+        "Pompe": 0,
+        "Aucun": 1,
+        "Indecis": 0
+      },
+      "Indecis": {
+        "Squat": 0,
+        "Pompe": 0,
+        "Aucun": 0,
+        "Indecis": 0
+      }
+    },
+    "scores": {
+      "Squat": {
+        "support": 1,
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0
+      },
+      "Pompe": {
+        "support": 1,
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0
+      },
+      "Aucun": {
+        "support": 1,
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "amelioree": {
+    "videos": 3,
+    "exactitude": 1,
+    "mae_completes": 1,
+    "mae_courtes": 0,
+    "couverture_moyenne": 1.0,
+    "faux_comptages": 0,
+    "confusion": {
+      "Squat": {
+        "Squat": 1,
+        "Pompe": 0,
+        "Aucun": 0,
+        "Indecis": 0
+      },
+      "Pompe": {
+        "Squat": 0,
+        "Pompe": 1,
+        "Aucun": 0,
+        "Indecis": 0
+      },
+      "Aucun": {
+        "Squat": 0,
+        "Pompe": 0,
+        "Aucun": 1,
+        "Indecis": 0
+      },
+      "Indecis": {
+        "Squat": 0,
+        "Pompe": 0,
+        "Aucun": 0,
+        "Indecis": 0
+      }
+    },
+    "scores": {
+      "Squat": {
+        "support": 1,
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0
+      },
+      "Pompe": {
+        "support": 1,
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0
+      },
+      "Aucun": {
+        "support": 1,
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "configuration": {
+    "complexite_pose": 1,
+    "python": "3.12.2",
+    "plateforme": "Windows-11-10.0.26300-SP0",
+    "annotations": "data\\public\\annotations.csv",
+    "mediapipe": "0.10.21",
+    "opencv": "4.11.0"
+  }
+}
