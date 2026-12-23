@@ -86,3 +86,5 @@ Les [sources et licences](data/public/SOURCES.md), [résultats avant réglage](r
 
 Le [guide de soutenance](docs/SOUTENANCE.md) contient le plan oral et les questions techniques. La [matrice de conformité](docs/CONFORMITE.md) précise les vérifications et ce qui dépend encore des vidéos. Le [dépôt GitHub](https://github.com/asserrhouma/SmartGym) est privé en préparation de la remise. Les personnes filmées doivent avoir donné leur accord. Les vidéos brutes sont ignorées par Git.
 
+La [vidéo de démonstration publique](livrables/Demonstration_Publique_CC_BY_SA.mp4) montre le fonctionnement réel de l'interface sur les deux exercices. Elle contient les crédits des sources. Pour reproduire le contrôle de l'interface, exécuter `python control_video.py` puis `python ui_smoke.py` dans une session bureau Windows.
+

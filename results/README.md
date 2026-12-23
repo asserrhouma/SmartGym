@@ -1,6 +1,6 @@
 # Résultats authentiques
 
-- tests.log : exécution de dix tests unitaires.
+- tests.log : exécution de douze tests unitaires.
 - control/evaluation.csv et control/metriques.json : contrôle négatif généré par control_video.py. La vidéo seule est reconstruite par le script et ignorée par Git.
 - control/trace_001.csv et control/trace_001_baseline.csv : 30 lignes d'observation par méthode.
 - control_log.txt : sortie de l'exécution du contrôle.
