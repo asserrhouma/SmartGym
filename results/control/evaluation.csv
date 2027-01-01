@@ -1,3 +1,0 @@
-video,personne,conditions,methode,attendu,reconnu,vraies_completes,vraies_courtes,completes,courtes,erreur_completes,erreur_courtes,faux_comptages,couverture,images,temps_pipeline_compare_s,fps_pipeline_compare,temps_regles_us
-sans_personne.mp4,aucune,controle noir synthetique,baseline,Aucun,Aucun,0,0,0,0,0,0,0,0.0,30,1.922,15.61,139.3
-sans_personne.mp4,aucune,controle noir synthetique,amelioree,Aucun,Aucun,0,0,0,0,0,0,0,0.0,30,1.922,15.61,232.1
