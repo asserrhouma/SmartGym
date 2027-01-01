@@ -9,8 +9,8 @@ from tkinter import filedialog, messagebox, ttk
 
 from app import analyse
 
-BG, PANEL, BORDER = "#111827", "#1e293b", "#334155"
-TEXT, MUTED, GREEN = "#f8fafc", "#a4b4c8", "#a3e635"
+BG, PANEL, BORDER = "#0c1524", "#192638", "#334155"
+TEXT, MUTED, GREEN = "#ffffff", "#b5c5d7", "#34d399"
 FONT = "Segoe UI"
 
 
@@ -38,6 +38,10 @@ class SmartGym(tk.Tk):
         self.camera_index = tk.StringVar(value="0")
         self.status = tk.StringVar(value="Prêt")
         self.angle = tk.StringVar(value="—°")
+        self.joint = tk.StringVar(value="Angle articulaire")
+        self.phase = tk.StringVar(value="En attente")
+        self.summary = tk.StringVar(value="Séance : 0 répétition")
+        self.selected = None
         self.exercise = tk.StringVar(value="En attente")
         self.feedback = tk.StringVar(value="Choisir une source, puis démarrer.")
         self.coverage = tk.StringVar(value="0 image")
@@ -54,29 +58,33 @@ class SmartGym(tk.Tk):
     def button(self, parent, text, command, primary=False):
         return tk.Button(parent, text=text, command=command, relief="flat", bd=0,
                          bg=GREEN if primary else BORDER, fg=BG if primary else TEXT,
-                         activebackground="#bef264" if primary else "#475569",
+                         activebackground="#6ee7b7" if primary else "#475569",
                          activeforeground=BG if primary else TEXT,
-                         font=(FONT, 11, "bold"), padx=14, pady=10, cursor="hand2")
+                         font=(FONT, 10, "bold"), padx=8, pady=8, cursor="hand2")
 
     def build(self):
-        header = tk.Frame(self, bg=BG, padx=26, pady=18)
+        header = tk.Frame(self, bg=BG, padx=26, pady=12)
         header.pack(fill="x")
         self.label(header, "SMART GYM", size=23, bold=True, color=GREEN).pack(side="left")
         self.label(header, "Assistant d'entraînement", size=14, color=MUTED).pack(side="left", padx=16)
         self.label(header, variable=self.status, color=GREEN, bold=True).pack(side="right")
-        controls = tk.Frame(self, bg=PANEL, padx=18, pady=12)
-        controls.pack(fill="x", padx=26, pady=(0, 18))
-        self.file_btn = self.button(controls, "Ouvrir vidéo", self.open_video, True)
+        controls = tk.Frame(self, bg=PANEL, padx=12, pady=9)
+        controls.pack(fill="x", padx=26, pady=(0, 12))
+        self.file_btn = self.button(controls, "Ouvrir vidéo", self.open_video)
         self.file_btn.pack(side="left")
         self.cam_btn = self.button(controls, "Webcam", self.open_camera)
         self.cam_btn.pack(side="left", padx=(10, 4))
         self.cam_box = tk.Spinbox(controls, from_=0, to=9, width=3, textvariable=self.camera_index,
                                  bg=BG, fg=TEXT, buttonbackground=BORDER, font=(FONT, 11))
         self.cam_box.pack(side="left")
-        self.label(controls, "Exercice", color=MUTED).pack(side="left", padx=(22, 8))
+        self.label(controls, "Exercice", color=MUTED, size=10).pack(side="left", padx=(12, 6))
         self.mode_box = ttk.Combobox(controls, textvariable=self.mode, values=["Auto", "Squat", "Pompe"],
-                                     state="readonly", width=9, font=(FONT, 11))
+                                     state="readonly", width=7, font=(FONT, 10))
         self.mode_box.pack(side="left")
+        self.start_btn = self.button(controls, "Démarrer", self.start_selected, True)
+        self.start_btn.pack(side="left", padx=10)
+        self.reset_btn = self.button(controls, "Réinitialiser", self.reset_session)
+        self.reset_btn.pack(side="right", padx=(8, 0))
         self.stop_btn = self.button(controls, "Arrêter", self.stop)
         self.stop_btn.pack(side="right")
         self.export_btn = self.button(controls, "Exporter CSV", self.export)
@@ -96,19 +104,21 @@ class SmartGym(tk.Tk):
         self.preview = tk.Label(left, text="Prêt à analyser\n\nCaméra de profil · Corps entier",
                                 bg="#0b1220", fg=MUTED, font=(FONT, 17), anchor="center")
         self.preview.pack(fill="both", expand=True)
-        self.label(left, variable=self.coverage, color=MUTED, size=11).pack(fill="x", pady=(10, 0))
+        self.label(left, variable=self.summary, size=12, bold=True).pack(fill="x", pady=(8, 0))
+        self.label(left, variable=self.coverage, color=MUTED, size=10).pack(fill="x", pady=(3, 0))
         right = tk.Frame(body, bg=BG)
         right.grid(row=0, column=1, sticky="nsew")
-        card = tk.Frame(right, bg=PANEL, padx=16, pady=10)
+        card = tk.Frame(right, bg=PANEL, padx=16, pady=7)
         card.pack(fill="x", pady=(0, 8))
         self.label(card, "POSTURE DÉTECTÉE", size=10, color=MUTED, bold=True).pack(fill="x")
         self.label(card, variable=self.exercise, size=20, color=GREEN, bold=True).pack(fill="x")
-        self.label(card, "Angle articulaire", size=10, color=MUTED).pack(fill="x", pady=(6, 0))
-        self.label(card, variable=self.angle, size=26, bold=True).pack(fill="x")
+        self.label(card, variable=self.phase, size=12, bold=True).pack(fill="x")
+        self.label(card, variable=self.joint, size=10, color=MUTED).pack(fill="x", pady=(5, 0))
+        self.label(card, variable=self.angle, size=22, bold=True).pack(fill="x")
         self.bar = ttk.Progressbar(card, maximum=180, value=0, style="Gym.Horizontal.TProgressbar")
         self.bar.pack(fill="x", pady=(4, 4))
         for name, values in self.counts.items():
-            card = tk.Frame(right, bg=PANEL, padx=16, pady=6)
+            card = tk.Frame(right, bg=PANEL, padx=16, pady=4)
             card.pack(fill="x", pady=(0, 8))
             self.label(card, name, size=13, bold=True).pack(fill="x")
             row = tk.Frame(card, bg=PANEL)
@@ -116,19 +126,26 @@ class SmartGym(tk.Tk):
             for i, (label, color) in enumerate((("Complètes", GREEN), ("Courtes", "#fbbf24"))):
                 col = tk.Frame(row, bg=PANEL)
                 col.pack(side="left", fill="x", expand=True)
-                self.label(col, variable=values[i], color=color, size=21, bold=True).pack(fill="x")
+                self.label(col, variable=values[i], color=color, size=18, bold=True).pack(fill="x")
                 self.label(col, label, color=MUTED, size=10).pack(fill="x")
         card = tk.Frame(right, bg=PANEL, padx=16, pady=8)
         card.pack(fill="both", expand=True)
         self.label(card, "COACH", size=10, color=MUTED, bold=True).pack(fill="x")
         msg = self.label(card, variable=self.feedback, size=11)
         msg.config(wraplength=250, justify="left")
-        msg.pack(fill="x", pady=(8, 0))
+        msg.pack(fill="x", pady=(3, 0))
 
     def open_video(self):
         path = filedialog.askopenfilename(filetypes=[("Vidéos", "*.mp4 *.avi *.mov *.mkv *.webm"), ("Tous", "*.*")])
         if path:
+            self.selected = path
             self.start(path, Path(path).name)
+
+    def start_selected(self):
+        if self.selected:
+            self.start(self.selected, Path(self.selected).name)
+        else:
+            self.open_camera()
 
     def open_camera(self):
         try:
@@ -138,24 +155,38 @@ class SmartGym(tk.Tk):
         except ValueError:
             messagebox.showerror("Caméra", "Saisir un indice entier positif.")
             return
+        self.selected = None
         self.start(index, f"Webcam {index}")
+
+    def reset_session(self):
+        if self.worker and self.worker.is_alive():
+            return
+        self.trace = None
+        self.photo = None
+        self.preview.config(image="", text="Prêt à analyser\n\nCaméra de profil · Corps entier")
+        self.status.set("Prêt")
+        self.exercise.set("En attente")
+        self.phase.set("En attente")
+        self.joint.set("Angle articulaire")
+        self.angle.set("—°")
+        self.feedback.set("Corps entier de profil. Départ en haut.")
+        self.coverage.set("0 image")
+        self.summary.set("Séance : 0 répétition")
+        self.bar["value"] = 0
+        self.export_btn.config(state="disabled")
+        for values in self.counts.values():
+            for var in values:
+                var.set("0")
 
     def start(self, source, title):
         if self.worker and self.worker.is_alive():
             return
+        self.reset_session()
         self.stop_event.clear()
         self.trace = Path("results") / "sessions" / (datetime.now().strftime("%Y%m%d_%H%M%S_%f") + ".csv")
         self.source.set(title)
         self.status.set("Analyse en cours")
-        self.exercise.set("En attente")
-        self.angle.set("—°")
-        self.feedback.set("Placez-vous de profil, corps entier.")
-        self.coverage.set("0 image")
-        self.bar["value"] = 0
-        for values in self.counts.values():
-            for var in values:
-                var.set("0")
-        for button in (self.file_btn, self.cam_btn, self.export_btn, self.cam_box, self.mode_box):
+        for button in (self.file_btn, self.cam_btn, self.start_btn, self.reset_btn, self.export_btn, self.cam_box, self.mode_box):
             button.config(state="disabled")
         self.stop_btn.config(state="normal")
         mode = self.mode.get()
@@ -164,8 +195,8 @@ class SmartGym(tk.Tk):
 
     def run(self, source, mode):
         try:
-            def on_frame(image, measurement, filtered, status, totals, seen, frames, t):
-                snapshot = (image, measurement, filtered, status, {k: list(v) for k, v in totals.items()}, seen, frames, t)
+            def on_frame(image, measurement, filtered, status, totals, seen, frames, t, phase):
+                snapshot = (image, measurement, filtered, status, {k: list(v) for k, v in totals.items()}, seen, frames, t, phase)
                 try:
                     self.frames.put_nowait(snapshot)
                 except queue.Full:
@@ -198,17 +229,17 @@ class SmartGym(tk.Tk):
                     self.status.set("Erreur")
                     self.feedback.set(value)
                     messagebox.showerror("Analyse impossible", value)
-                for button in (self.file_btn, self.cam_btn, self.cam_box):
+                for button in (self.file_btn, self.cam_btn, self.start_btn, self.reset_btn, self.cam_box):
                     button.config(state="normal")
                 self.mode_box.config(state="readonly")
                 self.stop_btn.config(state="disabled")
-                if self.trace and self.trace.exists():
+                if kind == "done" and value.frames and self.trace and self.trace.exists():
                     self.export_btn.config(state="normal")
         except queue.Empty:
             pass
         self.after(30, self.poll)
 
-    def render(self, image, m, filtered, status, totals, seen, frames, t):
+    def render(self, image, m, filtered, status, totals, seen, frames, t, phase):
         from PIL import Image, ImageOps, ImageTk
         rgb = Image.fromarray(image[:, :, ::-1])
         rgb = ImageOps.contain(rgb, (max(100, self.preview.winfo_width()-12),
@@ -216,10 +247,17 @@ class SmartGym(tk.Tk):
         self.photo = ImageTk.PhotoImage(rgb)
         self.preview.config(image=self.photo, text="")
         self.exercise.set(m.kind if m else "Indécis")
+        self.phase.set(phase)
+        self.joint.set(("Genou" if m.kind == "Squat" else "Coude") if m else "Angle articulaire")
         value = filtered if filtered is not None else (m.value if m else None)
         self.angle.set(f"{value:.0f}°" if value is not None else "—°")
         self.bar["value"] = value if value is not None else 0
-        self.feedback.set(status + ("\n" + m.feedback if m and m.feedback else ""))
+        feedback = {"Amplitude courte": "Amplitude courte : approfondir la flexion.",
+                    "Corps hors champ ou posture indécise": "Reculer et se placer de profil, corps entier.",
+                    "En mouvement": "Contrôler le mouvement."}.get(status, status)
+        self.feedback.set(m.feedback if m and m.feedback else feedback)
+        complete, short = map(sum, zip(*totals.values()))
+        self.summary.set(f"Séance : {complete + short} répétitions   •   {complete} complètes   •   {short} courtes")
         self.coverage.set(f"{t:.1f} s   •   {frames} images   •   {seen/frames:.0%} exploitables")
         for name, counts in totals.items():
             for variable, count in zip(self.counts[name], counts):

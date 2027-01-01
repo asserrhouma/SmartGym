@@ -31,7 +31,7 @@ def angle(a, b, c):
     return degrees(acos(max(-1.0, min(1.0, cosine))))
 
 
-def measure(points, mode="Auto", preferred_side=None):
+def measure(points, mode="Auto", preferred_side=None, frame_size=None):
     """Coordonnées en pixels, visibilité MediaPipe et vue de profil."""
     if points is None or len(points) < 33:
         return None
@@ -64,6 +64,9 @@ def measure(points, mode="Auto", preferred_side=None):
             hip_angle = angle(shoulder, hip, ankle)
             feedback = "Aligner les hanches" if hip_angle is not None and hip_angle < 155 else ""
         else:
+            continue
+        if frame_size and any(not (0 <= p[0] < frame_size[0] and 0 <= p[1] < frame_size[1])
+                              for p in required):
             continue
         confidence = min(p[2] for p in required)
         value = angle(*joint)
@@ -102,11 +105,13 @@ class Counter:
         self.start = None
         self.low = 180.0
         self.filtered_angle = None
+        self.phase = "En attente"
 
     def update(self, t, measurement):
         if self.last is not None and (t < self.last or t - self.last > .35):
             self.reset()
         if measurement is None:
+            self.phase = "En attente"
             self.pending_kind = None
             self.pending_frames = 0
             self.window.clear()
@@ -128,15 +133,18 @@ class Counter:
             self.start = None
             self.low = 180.0
             self.state = "Position haute requise"
+            self.phase = "En attente"
         self.last, self.side = t, measurement.side
         self.pending_kind, self.pending_frames = None, 0
         self.window.append(value)
+        previous = self.filtered_angle
         self.filtered_angle = median(self.window)
         if len(self.window) < 3:
             return "Stabilisation de l'angle"
         v = self.filtered_angle
         thresholds = THRESHOLDS[kind]
         if v >= thresholds.top:
+            self.phase = "En haut"
             if self.start is not None:
                 elapsed = t - self.start
                 complete = self.low <= thresholds.bottom
@@ -152,8 +160,15 @@ class Counter:
             self.state = "En mouvement"
         if self.start is not None:
             self.low = min(self.low, v)
+            if previous is not None and v > previous + 1:
+                self.phase = "Remontée"
+            elif previous is not None and v < previous - 1:
+                self.phase = "Descente"
+            elif v <= thresholds.bottom:
+                self.phase = "En bas"
             if t - self.start > 15:
                 self.start, self.low = None, 180.0
                 self.state = "Position haute requise"
+                self.phase = "En attente"
         return self.state
 

@@ -25,6 +25,8 @@ class Result:
     baseline_valid: int
     baseline_votes: dict
     stopped: bool = False
+    rule_seconds: float = 0.0
+    baseline_rule_seconds: float = 0.0
 
 
 def analyse(source, headless=False, output="suivi.csv", mode="Auto",
@@ -45,12 +47,17 @@ def analyse(source, headless=False, output="suivi.csv", mode="Auto",
     votes, base_votes = Votes(), Votes()
     start = time.monotonic()
     n = seen = base_seen = 0
+    rule_time = base_time = 0.0
     alert, until = "", -1
     video_writer = None
     stopped = False
     output = Path(output)
-    output.parent.mkdir(parents=True, exist_ok=True)
     try:
+        if not camera and Path(source).resolve() == output.resolve():
+            raise ValueError("Choisir un fichier CSV différent de la vidéo source.")
+        if annotated_video and Path(annotated_video).resolve() in (output.resolve(), Path(source).resolve() if not camera else None):
+            raise ValueError("La vidéo annotée doit avoir un chemin distinct.")
+        output.parent.mkdir(parents=True, exist_ok=True)
         with mp.solutions.pose.Pose(model_complexity=complexity, smooth_landmarks=True,
                                     min_detection_confidence=.5, min_tracking_confidence=.5) as pose, \
                 output.open("w", newline="", encoding="utf-8") as f:
@@ -75,22 +82,28 @@ def analyse(source, headless=False, output="suivi.csv", mode="Auto",
                     result = pose.process(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
                     lm = result.pose_landmarks
                     points = [(p.x*w, p.y*h, p.visibility) for p in lm.landmark] if lm else None
-                    m = measure(points, mode, counter.side)
+                    before = time.perf_counter()
+                    m = measure(points, mode, counter.side, (w, h))
                     msg = counter.update(t, m)
+                    rule_time += time.perf_counter() - before
                     if m:
                         seen += 1
                         if counter.kind == m.kind and (counter.state == "En mouvement" or
                                                        msg in ("Complète", "Amplitude courte")):
                             votes[m.kind] += 1
                     if bw:
+                        before = time.perf_counter()
                         bm = baseline.measure(points)
                         bmsg = base.update(t, bm)
+                        base_time += time.perf_counter() - before
                         if bm:
                             base_seen += 1
                             if base.state == "En mouvement" or bmsg in ("Complete", "Amplitude courte"):
                                 base_votes[bm[0]] += 1
                         bw.writerow([round(t, 3), bm[0] if bm else "", round(bm[1], 1) if bm else "",
                                      bmsg, *base.totals["Squat"], *base.totals["Pompe"]])
+                    if not m or counter.kind != m.kind or counter.state == "En mouvement":
+                        until = -1
                     if msg in ("Complète", "Amplitude courte"):
                         alert, until = msg, t + 1.2
                     presentation = alert if m and t < until else msg
@@ -103,7 +116,7 @@ def analyse(source, headless=False, output="suivi.csv", mode="Auto",
                         if lm:
                             mp.solutions.drawing_utils.draw_landmarks(
                                 img, lm, mp.solutions.pose.POSE_CONNECTIONS,
-                                mp.solutions.drawing_utils.DrawingSpec(color=(173, 246, 113), thickness=2, circle_radius=2),
+                                mp.solutions.drawing_utils.DrawingSpec(color=(153, 211, 52), thickness=2, circle_radius=2),
                                 mp.solutions.drawing_utils.DrawingSpec(color=(190, 220, 200), thickness=2))
                         if m:
                             for x, y, _ in m.joint:
@@ -125,7 +138,8 @@ def analyse(source, headless=False, output="suivi.csv", mode="Auto",
                             video_writer.write(img)
                         if callback:
                             confirmed = m if m and counter.kind == m.kind else None
-                            callback(img, confirmed, filtered, presentation, counter.totals, seen, n, t)
+                            callback(img, confirmed, filtered, presentation, counter.totals, seen, n, t,
+                                     counter.phase if confirmed else "En attente")
                         elif not headless:
                             cv2.imshow("Smart Gym | Q pour quitter", img)
                             if cv2.waitKey(1) & 255 in (27, 113):
@@ -144,7 +158,7 @@ def analyse(source, headless=False, output="suivi.csv", mode="Auto",
     if not n and not stopped:
         raise ValueError("Aucune image décodée")
     return Result(counter.totals, seen, n, dict(votes), time.monotonic()-start,
-                  base.totals, base_seen, dict(base_votes), stopped)
+                  base.totals, base_seen, dict(base_votes), stopped, rule_time, base_time)
 
 
 def main():

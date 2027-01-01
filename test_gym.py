@@ -57,6 +57,33 @@ class GymTests(unittest.TestCase):
     def test_pushup_extension_threshold(self):
         self.assertEqual(play([152]*8+[70]*5+[152]*5, "Pompe"), [1,0])
 
+    def test_clipped_ankle_rejected(self):
+        self.assertIsNone(measure(pose("Squat"), frame_size=(100, 125)))
+        self.assertEqual(measure(pose("Squat"), frame_size=(100, 150)).kind, "Squat")
+
+    def test_phase_and_interrupted_cycle(self):
+        c = Counter()
+        phases = []
+        for i, v in enumerate([170]*6 + [130, 120, 110, 90, 90, 90, 110, 130, 140]):
+            c.update(i*.1, Measurement("Squat", v, (), 1, "Gauche"))
+            phases.append(c.phase)
+        for phase in ("En haut", "Descente", "En bas", "Remontée"):
+            self.assertIn(phase, phases)
+        self.assertEqual(c.totals["Squat"], [0, 0])
+        c.update(2.0, None)
+        self.assertEqual(c.phase, "En attente")
+
+    def test_unstable_class_does_not_switch(self):
+        c = Counter()
+        for i, kind in enumerate(["Squat"]*6+["Pompe"]*2+["Squat"]):
+            c.update(i*.03, Measurement(kind, 170, (), .95, "Gauche"))
+        self.assertEqual(c.kind, "Squat")
+
+    def test_hip_advice(self):
+        p = pose("Pompe")
+        p[23] = (60, 85, 1)
+        self.assertEqual(measure(p).feedback, "Aligner les hanches")
+
     def test_side_switch_discards_cycle(self):
         c = Counter()
         for i, v in enumerate([170]*8+[80]*5+[170]*5):

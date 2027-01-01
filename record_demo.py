@@ -51,7 +51,7 @@ def record(clips, destination, screenshot=None, credits=None):
             painter = ImageDraw.Draw(card)
             title_font = ImageFont.truetype("arialbd.ttf", 36)
             body_font = ImageFont.truetype("arial.ttf", 23)
-            painter.text((65, 70), "Sources des images analysées", font=title_font, fill="#a3e635")
+            painter.text((65, 70), "Sources des images analysées", font=title_font, fill="#34d399")
             painter.multiline_text((65, 160), Path(credits).read_text(encoding="utf-8-sig"),
                                    font=body_font, fill="#f8fafc", spacing=15)
             credit_frame = cv2.cvtColor(np.asarray(card), cv2.COLOR_RGB2BGR)
