@@ -65,9 +65,15 @@ def measure(points, mode="Auto", preferred_side=None, frame_size=None):
             feedback = "Aligner les hanches" if hip_angle is not None and hip_angle < 155 else ""
         else:
             continue
-        if frame_size and any(not (0 <= p[0] < frame_size[0] and 0 <= p[1] < frame_size[1])
-                              for p in required):
-            continue
+        if frame_size:
+            width, height = frame_size
+            # Le poignet proche du sol peut dépasser légèrement le bord inférieur
+            # dans la projection MediaPipe. Les autres points restent strictement cadrés.
+            if any(not (0 <= p[0] < width and 0 <= p[1] < height *
+                        (1.05 if kind == "Pompe" and p is wrist else 1.0)) for p in required):
+                continue
+            if kind == "Pompe" and wrist[1] >= height:
+                feedback = "Poignet au bord : reculer la caméra"
         confidence = min(p[2] for p in required)
         value = angle(*joint)
         if confidence >= .60 and value is not None:

@@ -14,8 +14,9 @@ test_short_noise (test_gym.GymTests.test_short_noise) ... ok
 test_side_switch_discards_cycle (test_gym.GymTests.test_side_switch_discards_cycle) ... ok
 test_unfinished (test_gym.GymTests.test_unfinished) ... ok
 test_unstable_class_does_not_switch (test_gym.GymTests.test_unstable_class_does_not_switch) ... ok
+test_wrist_near_bottom_edge (test_gym.GymTests.test_wrist_near_bottom_edge) ... ok
 
 ----------------------------------------------------------------------
-Ran 16 tests in 0.005s
+Ran 17 tests in 0.005s
 
 OK

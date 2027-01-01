@@ -61,6 +61,17 @@ class GymTests(unittest.TestCase):
         self.assertIsNone(measure(pose("Squat"), frame_size=(100, 125)))
         self.assertEqual(measure(pose("Squat"), frame_size=(100, 150)).kind, "Squat")
 
+    def test_wrist_near_bottom_edge(self):
+        p = pose("Pompe")
+        p[15] = (20, 102, .9)
+        m = measure(p, frame_size=(160, 100))
+        self.assertEqual(m.kind, "Pompe")
+        self.assertIn("Poignet", m.feedback)
+        p[15] = (20, 106, .9)
+        self.assertIsNone(measure(p, frame_size=(160, 100)))
+        p[15] = (20, 102, .2)
+        self.assertIsNone(measure(p, frame_size=(160, 100)))
+
     def test_phase_and_interrupted_cycle(self):
         c = Counter()
         phases = []
