@@ -58,5 +58,7 @@ Lire `evaluation.csv`, `metriques.json` et les traces temporelles. Pour chaque �
 
 ## État des données
 
-Les fichiers de validation et test des vidéos personnelles sont volontairement sans lignes de données, jusqu'à réception des prises et de leurs annotations. Le contrôle artificiel et les tests unitaires documentent le fonctionnement technique. Une validation exploratoire publique a guidé deux adaptations de la logique. Voir les [sources et annotations](../data/public/SOURCES.md), `results/public/` avant réglage et `results/public_final/` après réglage. Le résultat après réglage sur les mêmes extraits ne mesure pas une généralisation indépendante.
+Les quatre prises personnelles ont été annotées avant la première analyse. Les [annotations anonymisées](../results/essais_personnels/annotations.csv) se copient dans `data/annotations_personnelles.csv`. Les chemins sont relatifs à ce fichier. Les prises sont de profil, en intérieur, à environ 30 images/s. Les positions basses des pompes apparaissent vers 3, 4,6, 6,2 et 8 s dans la première prise et vers 1,7, 4,6, 6,6 et 9 s dans la seconde. Les squats de la première prise sont visibles vers 2, 5, 8, 10,7 et 15 s. La seconde prise comprend cinq cycles puis une pause et un sixième squat vers 20,6 s.
+
+Les [résultats des deux passages](../results/essais_personnels/comparaison.csv) concernent les mêmes clips. Le premier passage a servi à identifier une erreur de cadrage du poignet. Le second vérifie le correctif. La vidéo réservée au jury doit rester inédite. Les [sources publiques](../data/public/SOURCES.md) documentent le réglage initial.
 

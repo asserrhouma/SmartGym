@@ -1,0 +1,9 @@
+video,personne,conditions,methode,attendu,reconnu,vraies_completes,vraies_courtes,completes,courtes,erreur_completes,erreur_courtes,faux_comptages,couverture,images,temps_pipeline_compare_s,fps_pipeline_compare,temps_regles_us
+videos/personal_pushup1.mp4,P01,profil intérieur prise 1,baseline,Pompe,Pompe,4,0,4,0,0,0,0,1.0,324,25.734,12.59,13460.6
+videos/personal_pushup1.mp4,P01,profil intérieur prise 1,amelioree,Pompe,Pompe,4,0,4,0,0,0,0,1.0,324,25.734,12.59,45749.2
+videos/personal_pushup2.mp4,P01,profil intérieur prise 2,baseline,Pompe,Pompe,4,0,4,0,0,0,0,1.0,297,22.843,13.0,11163.7
+videos/personal_pushup2.mp4,P01,profil intérieur prise 2,amelioree,Pompe,Pompe,4,0,4,0,0,0,0,1.0,297,22.843,13.0,37741.1
+videos/personal_squat1.mp4,P01,profil intérieur prise 1,baseline,Squat,Squat,5,0,5,0,0,0,0,1.0,524,40.468,12.95,21173.2
+videos/personal_squat1.mp4,P01,profil intérieur prise 1,amelioree,Squat,Squat,5,0,5,0,0,0,0,1.0,524,40.468,12.95,63121.5
+videos/personal_squat2.mp4,P01,profil intérieur prise 2 avec pause,baseline,Squat,Squat,6,0,6,0,0,0,0,1.0,715,54.734,13.06,32367.9
+videos/personal_squat2.mp4,P01,profil intérieur prise 2 avec pause,amelioree,Squat,Squat,6,0,6,0,0,0,0,1.0,715,54.734,13.06,83829.8

@@ -1,6 +1,7 @@
 # Résultats authentiques
 
-- tests.log : exécution de seize tests unitaires.
+- tests.log : exécution de dix-sept tests unitaires.
+- essais_personnels/ : annotations anonymisées, comparaison, métriques et débit sur les quatre prises. Les vidéos et traces personnelles détaillées restent locales.
 - verification/ : nouvelle exécution du 1er janvier sur les trois extraits de réglage. stabilite.csv indique les changements de classe et les variations des angles.
 - inedit_public/ : extrait CDC distinct, trois pompes sur les genoux.
 - cadrage/ : contrôle de rejet des images tronquées.
@@ -14,5 +15,5 @@
 - public_log.txt et public_final_log.txt : sorties des évaluations exploratoires.
 - sessions/ : traces locales des sessions, exclues de Git.
 
-Les résultats exploratoires ne constituent pas un test indépendant, car ils ont guidé les adaptations. Les résultats sur des vidéos filmées par Asser seront produits par evaluation.py après réception et annotation des clips. Le contrôle noir concerne uniquement l'absence de personne.
+Les résultats publics de réglage sont historiques. Les quatre prises personnelles ont d'abord été traitées avec la version 2f6c685. La correction du poignet est dans 70c8ecb. Le second passage sur les mêmes clips permet de vérifier le correctif. Le contrôle noir concerne uniquement l'absence de personne.
 

@@ -1,0 +1,124 @@
+{
+  "baseline": {
+    "videos": 4,
+    "exactitude": 1,
+    "mae_completes": 0,
+    "mae_courtes": 0,
+    "couverture_moyenne": 1.0,
+    "faux_comptages": 0,
+    "confusion": {
+      "Squat": {
+        "Squat": 2,
+        "Pompe": 0,
+        "Aucun": 0,
+        "Indecis": 0
+      },
+      "Pompe": {
+        "Squat": 0,
+        "Pompe": 2,
+        "Aucun": 0,
+        "Indecis": 0
+      },
+      "Aucun": {
+        "Squat": 0,
+        "Pompe": 0,
+        "Aucun": 0,
+        "Indecis": 0
+      },
+      "Indecis": {
+        "Squat": 0,
+        "Pompe": 0,
+        "Aucun": 0,
+        "Indecis": 0
+      }
+    },
+    "scores": {
+      "Squat": {
+        "support": 2,
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0
+      },
+      "Pompe": {
+        "support": 2,
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0
+      },
+      "Aucun": {
+        "support": 0,
+        "precision": 0,
+        "rappel": null,
+        "f1": null
+      }
+    },
+    "images": 1860,
+    "fps_pipeline_compare": 12.94,
+    "cout_regles_us_par_image": 42.02
+  },
+  "amelioree": {
+    "videos": 4,
+    "exactitude": 1,
+    "mae_completes": 0,
+    "mae_courtes": 0,
+    "couverture_moyenne": 1.0,
+    "faux_comptages": 0,
+    "confusion": {
+      "Squat": {
+        "Squat": 2,
+        "Pompe": 0,
+        "Aucun": 0,
+        "Indecis": 0
+      },
+      "Pompe": {
+        "Squat": 0,
+        "Pompe": 2,
+        "Aucun": 0,
+        "Indecis": 0
+      },
+      "Aucun": {
+        "Squat": 0,
+        "Pompe": 0,
+        "Aucun": 0,
+        "Indecis": 0
+      },
+      "Indecis": {
+        "Squat": 0,
+        "Pompe": 0,
+        "Aucun": 0,
+        "Indecis": 0
+      }
+    },
+    "scores": {
+      "Squat": {
+        "support": 2,
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0
+      },
+      "Pompe": {
+        "support": 2,
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0
+      },
+      "Aucun": {
+        "support": 0,
+        "precision": 0,
+        "rappel": null,
+        "f1": null
+      }
+    },
+    "images": 1860,
+    "fps_pipeline_compare": 12.94,
+    "cout_regles_us_par_image": 123.89
+  },
+  "configuration": {
+    "complexite_pose": 1,
+    "python": "3.12.2",
+    "plateforme": "Windows-11-10.0.26300-SP0",
+    "annotations": "data\\annotations_personnelles.csv",
+    "mediapipe": "0.10.21",
+    "opencv": "4.11.0"
+  }
+}

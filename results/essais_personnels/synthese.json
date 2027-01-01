@@ -1,0 +1,182 @@
+{
+  "baseline": {
+    "videos": 4,
+    "exactitude": 1,
+    "mae_completes": 0,
+    "mae_courtes": 0,
+    "couverture_moyenne": 1.0,
+    "faux_comptages": 0,
+    "confusion": {
+      "Squat": {
+        "Squat": 2,
+        "Pompe": 0,
+        "Aucun": 0,
+        "Indecis": 0
+      },
+      "Pompe": {
+        "Squat": 0,
+        "Pompe": 2,
+        "Aucun": 0,
+        "Indecis": 0
+      },
+      "Aucun": {
+        "Squat": 0,
+        "Pompe": 0,
+        "Aucun": 0,
+        "Indecis": 0
+      },
+      "Indecis": {
+        "Squat": 0,
+        "Pompe": 0,
+        "Aucun": 0,
+        "Indecis": 0
+      }
+    },
+    "scores": {
+      "Squat": {
+        "support": 2,
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0
+      },
+      "Pompe": {
+        "support": 2,
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0
+      },
+      "Aucun": {
+        "support": 0,
+        "precision": 0,
+        "rappel": null,
+        "f1": null
+      }
+    },
+    "images": 1860,
+    "fps_pipeline_compare": 12.2,
+    "cout_regles_us_par_image": 45.25,
+    "completes": 19,
+    "courtes": 0,
+    "couverture_ponderee": 1.0
+  },
+  "avant": {
+    "videos": 4,
+    "exactitude": 0.75,
+    "mae_completes": 1,
+    "mae_courtes": 0,
+    "couverture_moyenne": 0.9027777777777778,
+    "faux_comptages": 0,
+    "confusion": {
+      "Squat": {
+        "Squat": 2,
+        "Pompe": 0,
+        "Aucun": 0,
+        "Indecis": 0
+      },
+      "Pompe": {
+        "Squat": 0,
+        "Pompe": 1,
+        "Aucun": 1,
+        "Indecis": 0
+      },
+      "Aucun": {
+        "Squat": 0,
+        "Pompe": 0,
+        "Aucun": 0,
+        "Indecis": 0
+      },
+      "Indecis": {
+        "Squat": 0,
+        "Pompe": 0,
+        "Aucun": 0,
+        "Indecis": 0
+      }
+    },
+    "scores": {
+      "Squat": {
+        "support": 2,
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0
+      },
+      "Pompe": {
+        "support": 2,
+        "precision": 1.0,
+        "rappel": 0.5,
+        "f1": 0.6666666666666666
+      },
+      "Aucun": {
+        "support": 0,
+        "precision": 0.0,
+        "rappel": null,
+        "f1": null
+      }
+    },
+    "images": 1860,
+    "fps_pipeline_compare": 12.2,
+    "cout_regles_us_par_image": 210.72,
+    "completes": 15,
+    "courtes": 0,
+    "couverture_ponderee": 0.9327956989247311
+  },
+  "apres": {
+    "videos": 4,
+    "exactitude": 1,
+    "mae_completes": 0,
+    "mae_courtes": 0,
+    "couverture_moyenne": 1.0,
+    "faux_comptages": 0,
+    "confusion": {
+      "Squat": {
+        "Squat": 2,
+        "Pompe": 0,
+        "Aucun": 0,
+        "Indecis": 0
+      },
+      "Pompe": {
+        "Squat": 0,
+        "Pompe": 2,
+        "Aucun": 0,
+        "Indecis": 0
+      },
+      "Aucun": {
+        "Squat": 0,
+        "Pompe": 0,
+        "Aucun": 0,
+        "Indecis": 0
+      },
+      "Indecis": {
+        "Squat": 0,
+        "Pompe": 0,
+        "Aucun": 0,
+        "Indecis": 0
+      }
+    },
+    "scores": {
+      "Squat": {
+        "support": 2,
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0
+      },
+      "Pompe": {
+        "support": 2,
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0
+      },
+      "Aucun": {
+        "support": 0,
+        "precision": 0,
+        "rappel": null,
+        "f1": null
+      }
+    },
+    "images": 1860,
+    "fps_pipeline_compare": 12.94,
+    "cout_regles_us_par_image": 123.89,
+    "completes": 19,
+    "courtes": 0,
+    "couverture_ponderee": 1.0
+  }
+}

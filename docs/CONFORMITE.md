@@ -11,13 +11,13 @@ Référence : cahier des charges du projet semestriel 4, Dr Ing. Rihab Laajili, 
 | 4.2 | Modèle préentraîné, code Python organisé et reproductible | MediaPipe Pose, complexité 1, sans entraînement. Python 3.12, dépendances verrouillées et pip check réussi. |
 | 4.3 et 5.2 | Sources, annotations, droits, séparation des données | Sources et licences dans data/public/SOURCES.md. Décompte manuel avant l'inférence. Extraits de réglage et extrait CDC distinct. |
 | 4.3 et 5.2 | Baseline, performances, analyse des erreurs | Comparaison à landmarks identiques. Traces, MAE, exactitude, couverture, matrice de confusion et FPS séparés. |
-| 4.4 et 6.4 | Vidéos personnelles et essai inédit sans modification | **À faire par Asser.** Aucun clip personnel disponible. Garder une nouvelle prise pour le jury. |
+| 4.4 et 6.4 | Vidéos personnelles et essai inédit sans modification | Quatre prises personnelles analysées. **À réserver pour le jury** une autre prise jamais utilisée. |
 | 4.5 | Exploitation du tracking | Automate de répétitions, retour d'amplitude, contrôle de visibilité et conseil de posture. |
-| 5.3 | Interface et robustesse | 16 tests unitaires, test de l'interface, contrôle noir et cadrage tronqué. Vérification d'une variante sur les genoux. |
+| 5.3 | Interface et robustesse | 17 tests unitaires, test de l'interface, contrôle noir et cadrage tronqué. Vérification d'une variante sur les genoux et du poignet en bord d'image. |
 | 6.1 | GitHub, README, dépendances, résultats | Dépôt privé. Contrôler l'accès de l'enseignante. |
-| 6.2 | Vidéo démonstrative | Enregistrement de l'application sur deux exercices publics, crédits inclus. |
+| 6.2 | Vidéo démonstrative | Enregistrement local de l'application sur deux prises personnelles. Démonstration publique avec crédits sur GitHub. |
 | 6.3 | Documentation et slides | Rapport PDF, Word et présentation avec notes. |
 | 7 | Rendu et liens | **À déposer par Asser** sur Classroom le 1er janvier 2027. Voir DEPOT.md. |
 | 8 | Soutenance, questions individuelles, présence | Fiche SOUTENANCE.md, essai vidéo inédit à préparer. Présence obligatoire selon le cahier. |
 
-Les mesures publiques concernent deux personnes. Les cycles courts et interrompus ont été testés sur des suites d'angles. Les essais de généralisation restent limités à un seul nouvel extrait de pompes. Pour une mesure indépendante des squats et des amplitudes courtes, il faut filmer les clips personnels.
+La première analyse des vidéos personnelles est conservée. Le réglage du poignet vient du premier clip de pompes. Les résultats après correction décrivent les mêmes prises. Les cycles courts et interrompus ont été testés sur des suites d'angles. Les quatre clips montrent une seule personne dans un même décor.

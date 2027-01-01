@@ -79,7 +79,7 @@ python evaluation.py data/test.csv --sortie results/test
 
 Le script compare baseline et version améliorée sur les mêmes points. Il fournit exactitude, MAE complètes/courtes, couverture, faux comptages et matrice de confusion, avec précision/rappel/F1 par classe.
 
-**Résultats exécutés le 23 décembre 2026.** Les 12 tests unitaires réussissent. Le contrôle noir traite 30 images sans faux comptage. Une validation exploratoire sur deux vidéos publiques CC BY-SA 4.0 a permis de régler les seuils. Sur les trois extraits (dont une planche statique), la baseline compte 5 squats et 4 pompes sur 5 et 6 attendus. La version ajustée compte 5 squats et 6 pompes. La MAE des répétitions complètes passe de 0,67 à 0 sur ces extraits. Les deux méthodes classent correctement les trois extraits. Ce jeu concerne une seule personne et a participé au réglage. Les métriques sur les vidéos filmées par Asser restent à mesurer.
+**Résultats exécutés le 23 décembre 2026.** Les 12 tests unitaires réussissent. Le contrôle noir traite 30 images sans faux comptage. Une validation exploratoire sur deux vidéos publiques CC BY-SA 4.0 a permis de régler les seuils. Sur les trois extraits (dont une planche statique), la baseline compte 5 squats et 4 pompes sur 5 et 6 attendus. La version ajustée compte 5 squats et 6 pompes. La MAE des répétitions complètes passe de 0,67 à 0 sur ces extraits. Les deux méthodes classent correctement les trois extraits. Ce jeu concerne une seule personne et a participé au réglage.
 
 Reproduction de la validation exploratoire :
 
@@ -92,7 +92,24 @@ Les [sources et licences](data/public/SOURCES.md), [résultats avant réglage](r
 
 ## Vérification du 1er janvier 2027
 
-Les 16 tests passent. La [nouvelle mesure](results/verification/evaluation.csv) reproduit 5 squats et 6 pompes après réglage. Sur l'extrait de pompes, la baseline perd 39 mesures sur 1 325 images, contre 11 pour la version améliorée. Sur les 450 images d'une [vidéo CDC de pompes sur les genoux](results/inedit_public/evaluation.csv) encore inutilisée pour le réglage, les deux approches comptent 3 cycles complets sur 3. La [séquence recadrée](results/cadrage/evaluation.csv) ne donne aucun cycle sur 375 images. Les répétitions courtes sont vérifiées par des tests de logique. Il reste à les évaluer sur des vidéos personnelles.
+Les 17 tests passent. La [mesure publique](results/verification/evaluation.csv) reproduit 5 squats et 6 pompes après réglage. Sur l'extrait de pompes, la baseline perd 39 mesures sur 1 325 images, contre 11 pour la version améliorée. Sur les 450 images d'une [vidéo CDC de pompes sur les genoux](results/inedit_public/evaluation.csv) encore inutilisée pour le réglage, les deux approches comptent 3 cycles complets sur 3. La [séquence recadrée](results/cadrage/evaluation.csv) ne donne aucun cycle sur 375 images.
+
+### Quatre prises personnelles
+
+Les [annotations et résultats](results/essais_personnels/comparaison.csv) portent sur 1 860 images en 1080p. Le comptage manuel donne 8 pompes et 11 squats. La baseline retrouve 19 cycles. Au premier passage, la version améliorée en compte 15. Après correction du bord inférieur, elle retrouve 19 cycles sur les mêmes clips. La MAE des cycles complets passe de 1 à 0 et l'exactitude vidéo de 3/4 à 4/4. La couverture moyenne par clip passe de 90,3 % à 100 %. Ces résultats concernent un seul sportif et aucun cycle court annoté.
+
+Sur la première prise de pompes, le poignet a été estimé sous le bord inférieur sur 114 images sur 324. Le correctif accepte une marge de 5 % de la hauteur uniquement pour le poignet, avec le seuil de visibilité de 0,60. Un message conseille de reculer la caméra. La version initiale des essais personnels correspond au commit `2f6c685`, le correctif à `70c8ecb`.
+
+Les vidéos personnelles restent locales. Pour reproduire les mesures avec ces fichiers dans `data/videos/`, copier les annotations avant de lancer les commandes suivantes.
+
+```powershell
+Copy-Item results/essais_personnels/annotations.csv data/annotations_personnelles.csv
+python evaluation.py data/annotations_personnelles.csv --sortie results/personnel/reproduction
+python stabilite.py results/personnel/reproduction
+python benchmark.py data/annotations_personnelles.csv --sortie results/personnel/debit.csv
+```
+
+Les [mesures de débit personnelles](results/essais_personnels/debit.csv) donnent 12,80 FPS pour la baseline et 13,04 FPS après correction. Chaque méthode a traité les quatre clips séparément sans affichage. Les extraits publics ci-dessous permettent aussi de tester le projet sans accès aux prises personnelles.
 
 ```powershell
 python public_samples.py
