@@ -1,0 +1,3 @@
+video,personne,conditions,methode,attendu,reconnu,vraies_completes,vraies_courtes,completes,courtes,erreur_completes,erreur_courtes,faux_comptages,couverture,images,temps_pipeline_compare_s,fps_pipeline_compare,temps_regles_us
+cadrage.mp4,P-public-01,"moitié haute uniquement, contrôle de rejet",baseline,Aucun,Aucun,0,0,0,0,0,0,0,0.0,375,22.656,16.55,6120.1
+cadrage.mp4,P-public-01,"moitié haute uniquement, contrôle de rejet",amelioree,Aucun,Aucun,0,0,0,0,0,0,0,0.0,375,22.656,16.55,18543.3

@@ -10,15 +10,26 @@ Smart Gym analyse les squats et les pompes de profil, affiche les articulations 
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
+.\.venv\Scripts\python.exe -m pip check
 .\.venv\Scripts\python.exe app.py --interface
 ```
 
-L'interface peut également être lancée par `python ui.py` dans l'environnement activé. Choisir Auto pour la reconnaissance, ou sélectionner un exercice pour restreindre le scénario. Ouvrir une vidéo ou une webcam. Sélectionner l'indice caméra à côté du bouton webcam. Arrêter la session puis exporter le CSV. Les traces sont enregistrées dans `results/sessions/`.
+Depuis le dossier SmartGym, double-cliquer sur `launch.bat` après installation. Choisir Auto ou limiter la détection à un exercice. **Ouvrir vidéo** lance directement la lecture. **Webcam** utilise l'indice indiqué (0 par défaut). **Démarrer** rejoue le dernier fichier choisi ou lance la caméra si aucun fichier n'est sélectionné. **Arrêter** termine la session. **Exporter CSV** copie la trace. **Réinitialiser** remet les compteurs à zéro et conserve le fichier dans `results/sessions/`.
+
+Le panneau affiche la phase, l'angle du genou ou du coude et le retour du coach. Le résumé sous la vidéo donne le total, les cycles complets et courts et la couverture. La version installée utilise Tkinter fourni avec Python sur Windows. Pour tester sur les exemples publics, lancer d'abord `python public_samples.py` dans l'environnement activé.
 
 Le corps entier doit être visible. Utiliser une caméra fixe et une seule personne de profil. Commencer en haut et revenir à cette position à chaque cycle. Une répétition interrompue n'est pas comptée.
 
 ## Terminal et tests
+
+Dans un nouveau terminal PowerShell ouvert à la racine du projet, activer l'environnement avant les commandes `python` ci-dessous.
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Si l'activation est bloquée, utiliser directement `.\.venv\Scripts\python.exe` à la place de `python`.
 
 ```powershell
 python app.py data/videos/clip.mp4
@@ -44,6 +55,9 @@ Q et Échap quittent l'affichage OpenCV. Les commandes ci-dessus utilisent l'env
 | `control_video.py` | Contrôle vidéo négatif reproductible |
 | `ui_smoke.py` | Contrôle fonctionnel de l'interface sur Windows |
 | `public_samples.py` | Préparation des extraits publics annotés |
+| `robustesse.py` | Extrait public inédit et contrôle de cadrage |
+| `benchmark.py` | Débit indépendant de chaque méthode |
+| `stabilite.py` | Changements de classe et variations des angles |
 | `record_demo.py` | Enregistre la fenêtre Smart Gym pendant la lecture de clips |
 | `data/` | Annotations, séparation validation/test/vidéo inédite |
 | `docs/` | Protocole, préparation de soutenance, conformité |
@@ -76,6 +90,22 @@ python evaluation.py data/public/annotations.csv --sortie results/public_final
 
 Les [sources et licences](data/public/SOURCES.md), [résultats avant réglage](results/public/evaluation.csv) et [résultats après réglage](results/public_final/evaluation.csv) documentent la comparaison.
 
+## Vérification du 1er janvier 2027
+
+Les 16 tests passent. La [nouvelle mesure](results/verification/evaluation.csv) reproduit 5 squats et 6 pompes après réglage. Sur l'extrait de pompes, la baseline perd 39 mesures sur 1 325 images, contre 11 pour la version améliorée. Sur les 450 images d'une [vidéo CDC de pompes sur les genoux](results/inedit_public/evaluation.csv) encore inutilisée pour le réglage, les deux approches comptent 3 cycles complets sur 3. La [séquence recadrée](results/cadrage/evaluation.csv) ne donne aucun cycle sur 375 images. Les répétitions courtes sont vérifiées par des tests de logique. Il reste à les évaluer sur des vidéos personnelles.
+
+```powershell
+python public_samples.py
+python robustesse.py
+python evaluation.py data/public/annotations.csv --sortie results/verification
+python evaluation.py data/public/inedit_public.csv --sortie results/inedit_public
+python evaluation.py data/public/cadrage.csv --sortie results/cadrage
+python stabilite.py results/verification
+python benchmark.py data/public/annotations.csv
+```
+
+Le [débit](results/debit.csv) sur 1 790 images est de 16,63 FPS pour la baseline et 16,89 FPS pour la version améliorée. Les deux passages distincts incluent l'initialisation, la lecture, MediaPipe et les règles. Les FPS du pipeline comparé dans evaluation.csv incluent les deux méthodes et les exports. L'affichage est exclu. Le matériel et la charge de la machine influencent ces mesures.
+
 ## Références
 
 - [MediaPipe Pose (documentation de l'API utilisée)](https://chuoling.github.io/mediapipe/solutions/pose.html)
@@ -87,4 +117,6 @@ Les [sources et licences](data/public/SOURCES.md), [résultats avant réglage](r
 Le [guide de soutenance](docs/SOUTENANCE.md) contient le plan oral et les questions techniques. La [matrice de conformité](docs/CONFORMITE.md) précise les vérifications et ce qui dépend encore des vidéos. Le [dépôt GitHub](https://github.com/asserrhouma/SmartGym) est privé en préparation de la remise. Les personnes filmées doivent avoir donné leur accord. Les vidéos brutes sont ignorées par Git.
 
 La [vidéo de démonstration publique](livrables/Demonstration_Publique_CC_BY_SA.mp4) montre le fonctionnement réel de l'interface sur les deux exercices. Elle contient les crédits des sources. Pour reproduire le contrôle de l'interface, exécuter `python control_video.py` puis `python ui_smoke.py` dans une session bureau Windows.
+
+[Rapport technique](livrables/Rapport_SmartGym_Asser_Rhouma.pdf) · [Présentation](livrables/Soutenance_SmartGym_Asser_Rhouma.pptx) · [Fiche de révision](livrables/Fiche_revision_SmartGym.pdf) · [Liste de remise](docs/DEPOT.md)
 

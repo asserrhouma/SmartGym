@@ -12,5 +12,9 @@ Les annotations ont été réalisées manuellement sur des planches d'images hor
 
 Modifications : découpage temporel des extraits en MP4 sans audio. Les extraits et les vidéos annotées dérivées conservent la licence CC BY-SA 4.0 et l'attribution. Les médias bruts restent locaux et sont ignorés par Git. Les données CSV, métriques et le script de préparation sont reproductibles avec les sources originales. Aucun réglage ne sera validé exclusivement à partir de ce petit échantillon.
 
-Deux autres sources publiques examinées n'ont pas été retenues car leur cadrage change et les variantes dépassent le périmètre primaire : [Squats Wikipedia](https://commons.wikimedia.org/wiki/File:Squats_Wikipedia.webm) (CRiles23, CC BY-SA 3.0) et [Muscle Strengthening at Home - Push-ups](https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_Home_-_Push-ups.webm) (CDC, domaine public).
+## Vérifications du 1er janvier 2027
+
+La source [Muscle Strengthening at Home - Push-ups](https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_Home_-_Push-ups.webm) (CDC, domaine public) avait été examinée visuellement en décembre. Sa séquence de 49,5 à 64,5 s est utilisée pour la première fois par le pipeline le 1er janvier. Trois pompes sur les genoux sont annotées manuellement avant l'inférence, avec les positions basses vers 53, 58 et 62,5 s. La séquence est distincte des clips de réglage. L'annotation indique une variante de la classe Pompe. La vidéo [Squats Wikipedia](https://commons.wikimedia.org/wiki/File:Squats_Wikipedia.webm) (CRiles23, CC BY-SA 3.0) reste écartée car le cadrage change et le cycle visible commence en bas.
+
+Le contrôle de cadrage reprend les 375 images de squat_public.mp4 en ne conservant que leur moitié supérieure. L'objectif est de refuser une mesure sans jambes visibles. Ce test artificiel dépend de la vidéo de validation. Les extraits sont produits par robustesse.py et leurs annotations sont dans inedit_public.csv et cadrage.csv.
 

@@ -13,9 +13,16 @@ data/videos/*
 data/inedit/*
 !data/inedit/.gitkeep
 results/sessions/
+results/test/
+results/validation/
+results/personnel/
+data/annotations_personnelles.csv
+*.m4v
+*.wmv
 suivi.csv
 .presentation-draft/
 _build/
 *.tmp
 *.inspect.ndjson
+livrables/SmartGym_Classroom.zip
 

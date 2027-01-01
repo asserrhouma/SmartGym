@@ -1,8 +1,8 @@
 Could not save font_manager cache [Errno 13] Permission denied: 'C:\\Users\\Rhouma\\.matplotlib\\fontlist-v3.11.0.json.matplotlib-lock'
 INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
 WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-W0000 00:00:1798062343.868536    6236 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
-W0000 00:00:1798062343.950411    6236 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1798825938.006797   11128 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1798825938.076766   21432 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
 {
   "baseline": {
     "videos": 1,
@@ -56,7 +56,10 @@ W0000 00:00:1798062343.950411    6236 inference_feedback_manager.cc:114] Feedbac
         "rappel": 1.0,
         "f1": 1.0
       }
-    }
+    },
+    "images": 30,
+    "fps_pipeline_compare": 15.61,
+    "cout_regles_us_par_image": 4.64
   },
   "amelioree": {
     "videos": 1,
@@ -110,7 +113,10 @@ W0000 00:00:1798062343.950411    6236 inference_feedback_manager.cc:114] Feedbac
         "rappel": 1.0,
         "f1": 1.0
       }
-    }
+    },
+    "images": 30,
+    "fps_pipeline_compare": 15.61,
+    "cout_regles_us_par_image": 7.74
   },
   "configuration": {
     "complexite_pose": 1,

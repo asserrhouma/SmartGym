@@ -1,0 +1,7 @@
+trace,images,sans_mesure,changements_classe,variation_mediane_brute_deg,variation_mediane_filtree_deg
+trace_001.csv,375,0,0,2.95,3.05
+trace_001_baseline.csv,375,0,0,2.95,
+trace_002.csv,1325,11,0,0.2,0.2
+trace_002_baseline.csv,1325,39,0,0.2,
+trace_003.csv,90,0,0,0.1,0.1
+trace_003_baseline.csv,90,0,0,0.1,

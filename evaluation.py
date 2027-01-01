@@ -32,7 +32,7 @@ def metrics(rows):
         recall = tp / actual if actual else None
         f1 = (2*precision*recall/(precision+recall) if precision+recall else 0) if recall is not None else None
         scores[label] = {"support": actual, "precision": precision, "rappel": recall, "f1": f1}
-    return {
+    summary = {
         "videos": len(rows),
         "exactitude": mean(r["attendu"] == r["reconnu"] for r in rows),
         "mae_completes": mean(r["erreur_completes"] for r in rows),
@@ -42,6 +42,12 @@ def metrics(rows):
         "confusion": confusion,
         "scores": scores,
     }
+    if "temps_pipeline_compare_s" in rows[0]:
+        frames = sum(r["images"] for r in rows)
+        seconds = sum(r["temps_pipeline_compare_s"] for r in rows)
+        summary.update(images=frames, fps_pipeline_compare=round(frames/seconds, 2),
+                       cout_regles_us_par_image=round(sum(r["temps_regles_us"] for r in rows)/frames, 2))
+    return summary
 
 
 def evaluate(filename, outdir, complexity=1):
@@ -76,12 +82,15 @@ def evaluate(filename, outdir, complexity=1):
         ):
             a, b = totals.get(target, [0, 0])
             false = sum(sum(counts) for k, counts in totals.items() if k != target)
+            cost = result.baseline_rule_seconds if method == "baseline" else result.rule_seconds
             rows.append(dict(video=case["video"], personne=case.get("personne", ""),
                              conditions=case.get("conditions", ""), methode=method, attendu=target,
                              reconnu=winner(votes), vraies_completes=full, vraies_courtes=short,
                              completes=a, courtes=b, erreur_completes=abs(a-full), erreur_courtes=abs(b-short),
                              faux_comptages=false, couverture=valid/result.frames,
-                             images=result.frames, temps_pipeline_compare_s=round(result.seconds, 3)))
+                             images=result.frames, temps_pipeline_compare_s=round(result.seconds, 6),
+                             fps_pipeline_compare=round(result.frames/result.seconds, 2),
+                             temps_regles_us=round(cost*1e6, 2)))
     with (outdir / "evaluation.csv").open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()

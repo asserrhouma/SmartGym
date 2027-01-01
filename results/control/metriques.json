@@ -51,7 +51,10 @@
         "rappel": 1.0,
         "f1": 1.0
       }
-    }
+    },
+    "images": 30,
+    "fps_pipeline_compare": 15.61,
+    "cout_regles_us_par_image": 4.64
   },
   "amelioree": {
     "videos": 1,
@@ -105,7 +108,10 @@
         "rappel": 1.0,
         "f1": 1.0
       }
-    }
+    },
+    "images": 30,
+    "fps_pipeline_compare": 15.61,
+    "cout_regles_us_par_image": 7.74
   },
   "configuration": {
     "complexite_pose": 1,

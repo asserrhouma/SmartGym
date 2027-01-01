@@ -3,7 +3,7 @@
 ## 1. Préparer les données
 
 - Filmer avec accord explicite, une personne entière, vue de profil, caméra fixe, 10–30 secondes.
-- Préparer trois clips de squats et trois clips de pompes au minimum. Partir en position haute, effectuer 3 à 6 cycles, inclure des cycles courts. Filmer un arrière-plan sans personne pour un contrôle négatif réel.
+- Pour le premier test personnel, préparer un clip de chaque exercice de 15 à 20 s. Faire quatre répétitions complètes et une courte. Ajouter des prises variées si possible.
 - Varier les personnes si possible, la lumière, la distance et les vêtements. Noter ces conditions.
 - Réserver au moins un autre clip, filmé par Asser, pour l'essai inédit devant le jury. Garder ce fichier dans `data/inedit/` et ne pas le traiter avant la soutenance.
 - Placer les clips de validation et test dans `data/videos/`. Privilégier une séparation par personne si plusieurs volontaires participent. Avec une seule personne, séparer par prise et mentionner cette limite.
@@ -47,6 +47,8 @@ Le modèle Lite peut demander un téléchargement au premier lancement. Conserve
 - Faux comptages = répétitions attribuées à une classe inattendue.
 - Couverture = nombre d'images où une posture est exploitable / nombre total d'images.
 - Matrice de confusion = effectif attendu par classe prédite. Aucun signifie absence de vote, Indecis correspond à une égalité.
+- Débit en FPS = images décodées / durée mesurée. benchmark.py exécute chaque méthode séparément sans affichage ni CSV pendant le chronométrage. Le débit dans evaluation.csv est commun aux deux méthodes.
+- Stabilité : stabilite.py compte les changements de classe entre observations valides et les images sans mesure. La variation médiane des angles est calculée entre images consécutives de même classe.
 
 La classe vidéo est le vote majoritaire des images exploitables pendant une flexion déclenchée ou une fin de cycle. Une simple posture statique ne reçoit donc pas de vote. La couverture indique la disponibilité des mesures. Pour analyser précisément la localisation des landmarks, il faudrait des annotations articulaires image par image.
 

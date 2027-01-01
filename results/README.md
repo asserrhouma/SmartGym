@@ -1,6 +1,10 @@
 # Résultats authentiques
 
-- tests.log : exécution de douze tests unitaires.
+- tests.log : exécution de seize tests unitaires.
+- verification/ : nouvelle exécution du 1er janvier sur les trois extraits de réglage. stabilite.csv indique les changements de classe et les variations des angles.
+- inedit_public/ : extrait CDC distinct, trois pompes sur les genoux.
+- cadrage/ : contrôle de rejet des images tronquées.
+- debit.csv : deux passages indépendants sans interface. La colonne fps vaut images / secondes.
 - control/evaluation.csv et control/metriques.json : contrôle négatif généré par control_video.py. La vidéo seule est reconstruite par le script et ignorée par Git.
 - control/trace_001.csv et control/trace_001_baseline.csv : 30 lignes d'observation par méthode.
 - control_log.txt : sortie de l'exécution du contrôle.
