@@ -4,10 +4,10 @@ Déposer le dossier du projet semestriel 4, sujet 5, option 2.2, au nom d'Asser 
 
 ## Pièces à joindre
 
-1. Le [dépôt GitHub SmartGym](https://github.com/asserrhouma/SmartGym), branche main. Le dépôt est privé. Accorder l'accès à l'enseignante et vérifier qu'elle peut ouvrir le lien. Si l'accès reste incertain, joindre aussi l'archive locale `livrables/SmartGym_Classroom.zip` pour consultation immédiate.
+1. Le [dépôt public GitHub SmartGym](https://github.com/asserrhouma/SmartGym), branche main.
 2. [Rapport technique PDF](../livrables/Rapport_SmartGym_Asser_Rhouma.pdf).
 3. Joindre directement le fichier local `livrables/Demonstration_SmartGym.mp4`. Il présente les prises personnelles et reste dans le dossier local. La [démonstration publique](../livrables/Demonstration_Publique_CC_BY_SA.mp4) est disponible sur GitHub.
-4. [Présentation PowerPoint](../livrables/Soutenance_SmartGym_Asser_Rhouma.pptx).
+4. [Présentation PowerPoint](../livrables/Soutenance_SmartGym_Final.pptx).
 
 Le README, les scripts, les dépendances, les annotations, les résultats et les sources sont dans le dépôt. Le document Word est la version modifiable du rapport. La fiche de révision sert à préparer l'oral.
 

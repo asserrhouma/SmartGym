@@ -25,4 +25,6 @@ _build/
 *.tmp
 *.inspect.ndjson
 livrables/SmartGym_Classroom.zip
+~$*
+livrables/Soutenance_SmartGym_Asser_Rhouma.pptx
 

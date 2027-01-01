@@ -14,7 +14,7 @@ Référence : cahier des charges du projet semestriel 4, Dr Ing. Rihab Laajili, 
 | 4.4 et 6.4 | Vidéos personnelles et essai inédit sans modification | Quatre prises personnelles analysées. **À réserver pour le jury** une autre prise jamais utilisée. |
 | 4.5 | Exploitation du tracking | Automate de répétitions, retour d'amplitude, contrôle de visibilité et conseil de posture. |
 | 5.3 | Interface et robustesse | 17 tests unitaires, test de l'interface, contrôle noir et cadrage tronqué. Vérification d'une variante sur les genoux et du poignet en bord d'image. |
-| 6.1 | GitHub, README, dépendances, résultats | Dépôt privé. Contrôler l'accès de l'enseignante. |
+| 6.1 | GitHub, README, dépendances, résultats | Dépôt public sur la branche main. |
 | 6.2 | Vidéo démonstrative | Enregistrement local de l'application sur deux prises personnelles. Démonstration publique avec crédits sur GitHub. |
 | 6.3 | Documentation et slides | Rapport PDF, Word et présentation avec notes. |
 | 7 | Rendu et liens | **À déposer par Asser** sur Classroom le 1er janvier 2027. Voir DEPOT.md. |
