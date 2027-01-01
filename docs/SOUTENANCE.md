@@ -6,7 +6,7 @@
 2. 1 min — modèle de pose et choix. Expliquer MediaPipe, la comparaison documentaire avec MoveNet et OpenPose.
 3. 1 min 30 — architecture et calcul des angles. Montrer genou et coude, produit scalaire, automate à états.
 4. 1 min — différences entre la baseline et la version améliorée, y compris les pertes de suivi.
-5. 1 min — expérience, métriques, résultats réels et limitations. Actualiser après les essais.
+5. 1 min — résultats du 1er janvier, mesures de débit et limites de l'échantillon.
 6. 2 min — démonstration de l'interface et vidéo inédite. Exporter le CSV.
 7. 30 s — conclusion et perspectives.
 
@@ -34,9 +34,21 @@
 
 **Pourquoi MAE et exactitude ?** L'exactitude mesure la classification des clips. La MAE mesure l'écart moyen de comptage. Une bonne classification peut coexister avec un mauvais comptage.
 
+**Quel résultat présenter ?** Sur les trois extraits de réglage, les deux méthodes classent correctement chaque vidéo. La baseline compte 5 squats et 4 pompes pour 5 et 6 attendus. La version ajustée retrouve les 11 cycles. L'erreur moyenne passe de (0 + 2 + 0) / 3 à 0. La planche immobile est le troisième extrait, avec zéro répétition.
+
+**Pourquoi les pompes étaient-elles mal comptées ?** Le corps incliné pouvait être classé comme un squat. Certaines extensions restaient proches de 150°. Le critère d'orientation du tronc et le seuil haut des pompes corrigent ces cas. Sur 1 325 images, les mesures absentes passent de 39 à 11.
+
+**Le test CDC est-il indépendant ?** Le fichier est distinct des sources de réglage. Les deux méthodes retrouvent les 3 pompes sur les genoux. Cette seule séquence ne suffit pas à évaluer tous les sportifs. Aucune répétition courte n'a été annotée dans les clips publics.
+
+**Que mesure le débit ?** Le nombre d'images traitées divisé par la durée de traitement. On exécute chaque méthode séparément avec le même modèle. L'interface et les écritures CSV sont exclues. La fréquence de la vidéo et le débit du traitement peuvent être différents.
+
+**Pourquoi le système peut-il afficher Pompe pendant une planche ?** Il affiche la posture instantanée. Une planche statique ne déclenche ni flexion ni fin de cycle. Le vote vidéo reste donc à Aucun.
+
+**Que faire si une jambe sort de l'image ?** Reculer pour cadrer le corps entier. Les points utiles hors de l'image sont rejetés. Une interruption supérieure à 0,35 s annule le cycle commencé.
+
 **Limites ?** Une personne, vue de profil, pas d'angles 3D validés, seuils non cliniques, occlusions, vêtements et lumière, posture statique ressemblant à un exercice. La classification posture n'est pas une preuve de mouvement. Les vraies performances dépendent des essais réels.
 
-## Vidéo de démonstration (60–90 s)
+## Démonstration devant le jury
 
 - Ouvrir Smart Gym et présenter le choix Webcam ou Ouvrir vidéo.
 - Charger un clip de squat annoté et montrer les points, l'angle du genou et les compteurs.
